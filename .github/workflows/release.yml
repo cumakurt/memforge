@@ -1,0 +1,36 @@
+# Build release binary and attach to GitHub Release when a version tag is pushed (e.g. v0.1.0).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: cargo build --release
+        run: cargo build --release
+
+      - name: Package binary
+        run: |
+          strip target/release/memforge || true
+          tar -czvf memforge-linux-x86_64.tar.gz -C target/release memforge
+          sha256sum memforge-linux-x86_64.tar.gz | tee SHA256SUMS.txt
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            memforge-linux-x86_64.tar.gz
+            SHA256SUMS.txt
+          generate_release_notes: true

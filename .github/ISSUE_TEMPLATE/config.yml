@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: Security disclosure
+    url: https://github.com/cumakurt/memforge/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately — do not open a public issue with exploit details.
