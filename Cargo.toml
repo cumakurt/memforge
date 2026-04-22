@@ -27,7 +27,7 @@ exclude = [
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
-clap = { version = "4.5", features = ["derive", "cargo"] }
+clap = { version = "4.6", features = ["derive", "cargo"] }
 colored = "2.1"
 indicatif = "0.17"
 nix = { version = "0.29", features = ["fs", "process", "user", "hostname"] }
